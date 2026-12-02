@@ -34,7 +34,7 @@ export default function TeamMembersScreen() {
   return (
     <div className="min-h-screen bg-[var(--bg)]">
       <NavBar />
-      <div className="max-w-2xl px-6 py-8">
+      <div className="mx-auto max-w-2xl px-6 py-8">
         <PageHeader
           title="Team & access"
           description="Invite members, then wire billing and integrations from the header nav."
