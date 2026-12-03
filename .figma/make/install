@@ -1,10 +1,5 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
-echo "Installing project dependencies (npm ci)"
-if [ -f package-lock.json ]; then
-	npm ci
-else
-	npm install
-fi
-echo "Dependencies installed"
+# The imported lockfile is stale; install from package.json without rewriting it.
+exec npm install --package-lock=false
