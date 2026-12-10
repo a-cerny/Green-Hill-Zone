@@ -32,6 +32,22 @@ const invoiceRows = {
 }
 
 const overdueInvoice = invoices.find((inv) => inv.status === 'Overdue')
+const assetPathPrefix = '/assets'
+
+function RecordPaymentIcon() {
+  const [failed, setFailed] = useState(false)
+
+  return failed ? <Icon name="check" size={16} /> : (
+    <img
+      src={`${assetPathPrefix}/3bfed897379376d5.svg`}
+      alt=""
+      width={16}
+      height={16}
+      className="shrink-0"
+      onError={() => setFailed(true)}
+    />
+  )
+}
 
 export default function BillingInvoices() {
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -46,12 +62,17 @@ export default function BillingInvoices() {
           badge={<StatusBadge tone="danger">1 overdue</StatusBadge>}
           actions={
             <BigButton
-              variant="primary"
+              variant="payment"
               size="sm"
-              icon={<Icon name="check" size={16} />}
+              icon={<RecordPaymentIcon />}
               onClick={() => setConfirmOpen(true)}
             >
-              Record payment
+              <span
+                className="whitespace-nowrap tracking-[-0.0762px]"
+                style={{ fontFamily: '"SF Pro:Semibold", var(--font-sans)', fontVariationSettings: '"wdth" 100' }}
+              >
+                Record payment
+              </span>
             </BigButton>
           }
         />
