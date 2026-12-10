@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'SF Pro:Semibold';
+  src: url('https://static.figma.com/font/SF-Pro_1') format('woff2');
+  font-style: normal;
+  font-weight: 590;
+  font-display: swap;
+}
+
 /* ============================================================================
  * TIER 1 — PRIMITIVES
  * Raw values only. Never referenced directly by a component; semantic tokens

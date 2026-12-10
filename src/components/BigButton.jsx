@@ -25,6 +25,13 @@ const VARIANTS = {
     '--btn-fg': 'var(--on-brand)',
     '--btn-border': 'transparent',
   },
+  payment: {
+    '--btn-bg': 'var(--blue-400)',
+    '--btn-bg-hover': 'var(--blue-600)',
+    '--btn-fg': 'var(--white)',
+    '--btn-border': 'transparent',
+    borderWidth: '0.667px',
+  },
   ghost: {
     '--btn-bg': 'transparent',
     '--btn-bg-hover': 'var(--surface-hover)',
@@ -63,7 +70,7 @@ export default function BigButton({
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
       aria-disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border font-semibold transition-colors ${SIZES[size]} ${interactive} bg-[var(--btn-bg)] text-[var(--btn-fg)] border-[var(--btn-border)]`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg border font-semibold transition-colors ${SIZES[size]} ${interactive} bg-[var(--btn-bg)] text-[var(--btn-fg)] border-[var(--btn-border)] ${variant === 'payment' ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-strong)] motion-reduce:transition-none' : ''}`}
       style={{ ...VARIANTS[variant], fontFamily: 'var(--font-sans)' }}
     >
       {icon}
